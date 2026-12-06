@@ -514,35 +514,71 @@
   }
 
   /* ========================================================================
-     SCROLLSPY & EVENT LISTENERS
+     SCROLLSPY & EVENT LISTENERS (JITTER-FREE)
      ======================================================================== */
-  let scrollObserver = null;
+  let isProgrammaticScroll = false;
+  let programmaticScrollTimer = null;
+  let scrollSpyBound = false;
+  let scrollRafPending = false;
+
   function setupScrollSpy() {
-    if (scrollObserver) scrollObserver.disconnect();
+    if (scrollSpyBound) {
+      updateActiveSectionOnScroll();
+      return;
+    }
+    scrollSpyBound = true;
+
+    window.addEventListener('scroll', () => {
+      if (isProgrammaticScroll || scrollRafPending) return;
+      scrollRafPending = true;
+      requestAnimationFrame(() => {
+        scrollRafPending = false;
+        updateActiveSectionOnScroll();
+      });
+    }, { passive: true });
+  }
+
+  function updateActiveSectionOnScroll() {
+    if (isProgrammaticScroll) return;
     const sections = document.querySelectorAll('.menu-section-block');
     if (sections.length === 0) return;
 
-    scrollObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const secId = entry.target.id.replace('sec-', '');
-          setActiveNavTab(secId);
-        }
-      });
-    }, { rootMargin: '-25% 0px -65% 0px' });
+    const headerEl = document.getElementById('appHeader');
+    const offset = (headerEl ? headerEl.offsetHeight : 145) + 48;
 
-    sections.forEach(sec => scrollObserver.observe(sec));
+    // If scrolled to the very bottom, highlight the last section
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+    if (atBottom) {
+      const lastSec = sections[sections.length - 1];
+      setActiveNavTab(lastSec.id.replace('sec-', ''));
+      return;
+    }
+
+    let currentSec = sections[0];
+    for (let i = 0; i < sections.length; i++) {
+      const rect = sections[i].getBoundingClientRect();
+      if (rect.top <= offset) {
+        currentSec = sections[i];
+      } else {
+        break;
+      }
+    }
+
+    setActiveNavTab(currentSec.id.replace('sec-', ''));
   }
 
   function setActiveNavTab(secId) {
     if (state.activeSectionId === secId) return;
     state.activeSectionId = secId;
 
-    const links = DOM.categoryNavScroll.querySelectorAll('.cat-nav-link');
+    const nav = DOM.categoryNavScroll;
+    const links = nav.querySelectorAll('.cat-nav-link');
     links.forEach(link => {
       if (link.getAttribute('data-target') === secId) {
         link.classList.add('active');
-        link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        // Scroll ONLY the horizontal nav bar (never trigger vertical page scrollIntoView)
+        const targetScrollLeft = link.offsetLeft - (nav.clientWidth / 2) + (link.offsetWidth / 2);
+        nav.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: 'smooth' });
       } else {
         link.classList.remove('active');
       }
@@ -589,13 +625,23 @@
       const targetId = link.getAttribute('data-target');
       if (state.searchQuery) clearSearch();
 
-      DOM.categoryNavScroll.querySelectorAll('.cat-nav-link').forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
+      // Lock ScrollSpy during smooth scroll to prevent intermediate tab flicker
+      isProgrammaticScroll = true;
+      if (programmaticScrollTimer) clearTimeout(programmaticScrollTimer);
+      programmaticScrollTimer = setTimeout(() => {
+        isProgrammaticScroll = false;
+      }, 950);
+
+      state.activeSectionId = '';
+      setActiveNavTab(targetId);
 
       const targetEl = document.getElementById(`sec-${targetId}`);
       if (targetEl) {
         e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth' });
+        const headerEl = document.getElementById('appHeader');
+        const headerOffset = (headerEl ? headerEl.offsetHeight : 145) + 14;
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
       }
     });
 
