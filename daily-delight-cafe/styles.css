@@ -662,8 +662,8 @@ input[type="search"]::-webkit-search-results-decoration {
 .menu-section-block {
   position: relative;
   background-color: var(--cafe-card);
-  /* Subtle café doodle watermark pattern inspired by the PDF stationery */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23a37433' stroke-opacity='0.055' stroke-width='1.4'%3E%3Cpath d='M35 55 h36 v22 a18 18 0 0 1 -36 0 z'/%3E%3Cpath d='M71 60 h8 a6 6 0 0 1 0 12 h-8'/%3E%3Cpath d='M45 45 q3 -6 0 -12 M55 43 q3 -6 0 -12'/%3E%3Cellipse cx='135' cy='45' rx='10' ry='14' transform='rotate(25 135 45)'/%3E%3Cpath d='M131 33 q4 12 0 24'/%3E%3Cpath d='M110 130 l8 -26 h24 l8 26 z'/%3E%3Cpath d='M106 104 h48'/%3E%3Cpath d='M42 130 l4 18 h18 l4 -18 z'/%3E%3Ccircle cx='90' cy='85' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  /* Café doodle watermark pattern matching PDF stationery */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%238f7750' stroke-opacity='0.135' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 58 h40 v20 a20 20 0 0 1 -40 0 z'/%3E%3Cpath d='M70 62 h9 a6 6 0 0 1 0 12 h-9'/%3E%3Cpath d='M22 98 h56'/%3E%3Cpath d='M42 48 q4 -7 0 -14 M52 46 q4 -7 0 -14 M62 48 q4 -7 0 -14'/%3E%3Cellipse cx='155' cy='46' rx='10' ry='15' transform='rotate(28 155 46)'/%3E%3Cpath d='M150 33 q5 13 0 26'/%3E%3Cpath d='M138 155 l8 -38 h26 l8 38 z'/%3E%3Cpath d='M134 117 h50'/%3E%3Cpath d='M145 117 q14 -16 28 0'/%3E%3Cpath d='M162 108 l6 -14'/%3E%3Cpath d='M38 152 h32 l-4 20 h-24 z'/%3E%3Cpath d='M34 152 q8 -14 20 -14 t20 14'/%3E%3Cpath d='M108 82 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z'/%3E%3Cpath d='M20 198 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z'/%3E%3Ccircle cx='106' cy='144' r='3'/%3E%3Ccircle cx='116' cy='150' r='2'/%3E%3Ctext x='18' y='132' font-family='serif' font-style='italic' font-size='16' letter-spacing='2' stroke-width='0.8'%3ECOFFEE%3C/text%3E%3C/g%3E%3C/svg%3E");
   border: 1px solid var(--cafe-line);
   border-bottom: 2px solid var(--cafe-gold);
   border-radius: var(--radius-md);
@@ -907,6 +907,7 @@ input[type="search"]::-webkit-search-results-decoration {
    ========================================================================== */
 .pdf-footer {
   background-color: var(--cafe-card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%238f7750' stroke-opacity='0.12' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 58 h40 v20 a20 20 0 0 1 -40 0 z'/%3E%3Cpath d='M70 62 h9 a6 6 0 0 1 0 12 h-9'/%3E%3Cpath d='M22 98 h56'/%3E%3Cellipse cx='155' cy='46' rx='10' ry='15' transform='rotate(28 155 46)'/%3E%3Cpath d='M150 33 q5 13 0 26'/%3E%3Cpath d='M108 82 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z'/%3E%3C/g%3E%3C/svg%3E");
   border: 1px solid var(--cafe-line);
   border-bottom: 2px solid var(--cafe-gold);
   border-radius: var(--radius-md);
