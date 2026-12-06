@@ -115,7 +115,7 @@ body {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 220px;
+  width: min(26vw, 220px);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -123,9 +123,11 @@ body {
 }
 
 .splash-mandala-left .splash-mandala-img {
-  height: 82vh;
-  width: auto;
-  max-width: none;
+  width: 100%;
+  height: auto;
+  max-height: 86vh;
+  object-fit: contain;
+  object-position: left center;
   display: block;
 }
 
